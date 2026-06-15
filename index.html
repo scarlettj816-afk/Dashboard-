@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Still B4DD RMM Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white p-8">
+    <h1 class="text-3xl font-bold mb-6">Device Fleet Manager</h1>
+    <div class="bg-gray-800 rounded-lg shadow p-6">
+        <table class="w-full text-left">
+            <thead><tr class="border-b border-gray-700">
+                <th class="p-3">Device Name</th>
+                <th class="p-3">Last Heartbeat</th>
+            </tr></thead>
+            <tbody id="device-list"></tbody>
+        </table>
+    </div>
+
+    <script>
+        async function fetchDevices() {
+            const res = await fetch('/api/devices'); // Points to your worker
+            const data = await res.json();
+            const list = document.getElementById('device-list');
+            list.innerHTML = data.map(d => `
+                <tr class="border-b border-gray-700">
+                    <td class="p-3 font-mono text-blue-400">${d.name}</td>
+                    <td class="p-3">${new Date(parseInt(d.lastSeen)).toLocaleString()}</td>
+                </tr>`).join('');
+        }
+        fetchDevices();
+    </script>
+</body>
+</html>
